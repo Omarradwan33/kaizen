@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@id='action_confirm'][1]" position="after">
+                <button
+                        name="action_approve_order"
+                        type="object"
+                        string="Approve Order"
+                        class="btn-primary"
+                        groups="sale_order_approval.group_sale_approvers"
+                        invisible="not requires_management_approval"
+                        data-hotkey="shift+a"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="requires_management_approval" readonly="1"/>
+                <field name="approved_by" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
